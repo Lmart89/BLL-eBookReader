@@ -1,54 +1,41 @@
-# 📦 Información técnica del módulo Luckfox Core 3506B
+# 📦 Información técnica del módulo Luckfox Core3506B
 
-El **Luckfox Core 3506B** es un módulo de cómputo compacto basado en el chip **Rockchip RK3506B**, diseñado para aplicaciones embebidas que requieren buen rendimiento, eficiencia energética y flexibilidad de expansión. Es ideal para dispositivos portátiles como el lector *Bll Pilot*.
+El **Luckfox Core3506B** es un módulo de cómputo compacto basado en el chip **Rockchip RK3506B**. En el diseño actual de *Bll Pilot* es el módulo principal, aunque la plataforma sigue en evaluación y podría quedar como una variante básica.
+
+Fuentes: [wiki de Luckfox](https://wiki.luckfox.com/Core3506) y el datasheet oficial del RK3506B en [`hardware/datasheets`](../datasheets).
 
 ---
 
 ## 🔍 Especificaciones generales
 
-| Campo                     | Descripción                                     |
-|--------------------------|-------------------------------------------------|
-| **SoC**                  | Rockchip RK3506B                                |
-| **CPU**                  | 3× ARM Cortex-A7 (hasta 1.5 GHz) + 1× Cortex-M0 |
-| **GPU**                  | Integrada, soporte para gráficos 2D y 3D        |
-| **RAM**                  | 512 MB DDR3L externa                            |
-| **Almacenamiento**       | eMMC 8 GB integrada                             |
-| **Soporte adicional**    | SPI Flash, SDMMC (microSD)                      |
-| **Pines RM_IO**          | 32 líneas Rockchip Matrix IO                    |
-| **Pines totales**        | 120 pines tipo *stamp hole* (espaciado 2.54 mm) |
-| **Interfaces disponibles**| SPI, I2C, UART, PWM, USB, GPIO, SDIO           |
-| **Dimensiones**          | 32 mm × 32 mm                                   |
-| **Consumo energético**   | Bajo (ideal para dispositivos portátiles)       |
-| **Conectividad**         | USB Host, posibilidad de WiFi vía dongle USB<br>Versiones Lyra W integran WiFi onboard |
+| Campo | Descripción |
+|---|---|
+| **SoC** | Rockchip RK3506B (22 nm) |
+| **CPU** | 3× ARM Cortex-A7 + 1× Cortex-M0 |
+| **Gráficos** | Motor 2D por hardware (máx. 1280×1280). No tiene GPU 3D |
+| **RAM** | 512 MB DDR3L externa |
+| **Almacenamiento** | eMMC 8 GB en la variante con eMMC; la otra variante no trae almacenamiento por defecto |
+| **Almacenamiento soportado** | SPI Flash, eMMC, SDMMC |
+| **Pines RM_IO** | 32 líneas Rockchip Matrix IO |
+| **Pines totales** | 120 *stamp holes*, 30 por lado |
+| **Display** | MIPI DSI 2 líneas, hasta 1280×1280 @ 60 fps |
+| **USB** | 2× USB 2.0 OTG |
+| **Ethernet** | 2× 10/100M RMII |
+| **Interfaces** | SPI, I2C, UART, PWM, SDIO, GPIO, audio (SAI, PDM, ADC de micrófono) |
+| **Wi-Fi** | No integrado |
+| **Dimensiones** | 32 mm × 32 mm |
+| **Temperatura de operación** | −20 a 60 °C |
 
 ---
 
-## ✅ Ventajas clave
+## 🧠 Sobre la CPU
 
-- 🧠 **Rendimiento superior:** arquitectura de 4 núcleos (3 Cortex-A7 + 1 Cortex-M0)
-- 🎨 **Aceleración gráfica:** GPU integrada con soporte para 2D/3D
-- 🔄 **Matrix IO:** multiplexación flexible de 32 líneas IO
-- 🔧 **Diseño compacto:** ideal para placas base personalizadas
-- 🔌 **Expansión amplia:** gracias a sus 120 pines y variedad de interfaces
-- 📦 **Módulo SOM:** con formato estándar y fácil integración en diseños embebidos
+Luckfox anuncia el módulo como "4 núcleos", pero son **3 núcleos de aplicación Cortex-A7** (donde corre Linux) y **1 Cortex-M0**, un microcontrolador auxiliar. El Cortex-M0 sirve para tareas de bajo consumo (por ejemplo, leer botones o despertar el sistema), no para acelerar aplicaciones.
 
 ---
 
-## 📁 Aplicaciones sugeridas
+## 📎 Notas para el diseño de la placa base
 
-- 📘 Lectores de eBooks (como *Bll Pilot*)
-- 🏭 Interfaces industriales simples
-- 📟 Terminales embebidos con pantalla de bajo consumo
-- 🌐 Dispositivos conectados con WiFi externo o controladores USB
-- 🎓 Plataformas educativas y proyectos maker
-
----
-
-## 📎 Notas adicionales
-
-- El módulo requiere una placa base (carrier board) que lo alimente y exponga sus periféricos.
-- No incluye Wi-Fi de fábrica en esta versión (Core 3506B), pero puede añadirse vía dongle USB o mediante el uso del modelo **Lyra W**.
-
----
-
-> Para más detalles técnicos, puedes visitar: https://wiki.luckfox.com/Core3506/Introduction (sitio oficial del fabricante)
+- El módulo necesita una placa base (carrier board) que lo alimente y exponga sus periféricos.
+- Los rangos de voltaje de entrada no aparecen en la wiki; hay que confirmarlos en los documentos de hardware de Luckfox antes de alimentarlo directamente desde la batería.
+- Para Wi-Fi hay dos caminos: un dongle USB (como en el diseño actual) o la placa **Luckfox Lyra Zero W** (RK3506B, 512 MB DDR3, 256 MB SPI NAND, Wi-Fi 6 2.4 GHz y Bluetooth 5.2 con el módulo AIC8800DC), que usa el formato Raspberry Pi Zero.

@@ -1,3 +1,5 @@
+> ⚠️ **Documento histórico.** Describe la primera versión del proyecto, basada en el Luckfox Core RV1106, que ya no se desarrolla. La información vigente está en [README.md](README.md).
+
 # 📖 Bll eBook Reader
 
 **Un lector electrónico versátil, eficiente y con propósito**
